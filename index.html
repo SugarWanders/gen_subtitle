@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片字幕生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1 class="app-title" style="font-family: 'KaiTi', serif; font-weight: bold; font-size: 3em;">图片字幕生成器</h1>
+    <div class="container">
+        <div class="settings-panel card">
+            <h2>上传与设置</h2>
+
+            <div class="control-group upload-group">
+                <label for="imageLoader">选择文件:</label>
+                <input type="file" id="imageLoader" name="imageLoader" accept="image/*">
+                <span id="fileName">未选择文件</span>
+            </div>
+
+            <div class="control-group-grid-two-col">
+                <div class="control-group">
+                    <label for="subtitleHeight">字幕高度(px):</label>
+                    <input type="number" id="subtitleHeight" value="60">
+                </div>
+                <div class="control-group">
+                    <label for="fontSize">字体大小(px):</label>
+                    <input type="number" id="fontSize" value="40">
+                </div>
+                <div class="control-group">
+                    <label for="fontStyle">字体样式:</label>
+                    <select id="fontStyle">
+                        <option value="Microsoft YaHei">微软雅黑</option>
+                        <option value="SimHei">黑体</option>
+                        <option value="SimSun">宋体</option>
+                        <option value="FangSong">仿宋</option>
+                        <option value="KaiTi">楷体</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="fontWeight">字体粗细:</label>
+                    <select id="fontWeight">
+                        <option value="normal">正常</option>
+                        <option value="bold">加粗</option>
+                    </select>
+                </div>
+                <div class="control-group color-group">
+                    <label for="fontColor">字体颜色:</label>
+                    <div class="color-input-row">
+                        <input type="color" id="fontColor" value="#FFFFFF">
+                        <input type="text" id="fontColorHex" value="#FFFFFF" class="hex-input">
+                    </div>
+                </div>
+                <div class="control-group color-group">
+                    <label for="strokeColor">字体描边:</label>
+                    <div class="color-input-row">
+                        <input type="color" id="strokeColor" value="#000000">
+                        <input type="text" id="strokeColorHex" value="#000000" class="hex-input">
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group background-options">
+                <div class="control-group-inline">
+                    <label for="bgColor">背景颜色:</label>
+                    <input type="color" id="bgColor" value="#000000">
+                    <input type="text" id="bgColorHex" value="#000000" class="hex-input">
+                </div>
+                <div class="control-group-inline">
+                    <label for="bgOpacity">背景透明度:</label>
+                    <input type="range" id="bgOpacity" min="0" max="1" step="0.1" value="0.5">
+                </div>
+            </div>
+
+            <div class="control-group full-width">
+                <label for="subtitleText">字幕内容:</label>
+                <textarea id="subtitleText" rows="4" placeholder="在此处输入字幕，每行一条..."></textarea>
+            </div>
+
+            <div class="actions main-actions">
+                <button id="generateBtn">生成字幕预览</button>
+                <button id="copyBtn">复制到剪贴板</button>
+            </div>
+            <div class="actions secondary-actions">
+                <button id="saveBtn">保存图片</button>
+                <button id="resetBtn" style="display: none;">重置</button>
+            </div>
+        </div>
+
+        <div class="preview-panel card">
+            <h2>图片预览</h2>
+            <canvas id="canvas"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
